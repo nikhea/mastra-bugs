@@ -19,6 +19,7 @@
   "dependencies": {
     "@mastra/core": "^1.36.0",
     "@mastra/duckdb": "^1.4.0",
+    "@mastra/editor": "^0.9.0",
     "@mastra/evals": "^1.2.2",
     "@mastra/libsql": "^1.11.1",
     "@mastra/loggers": "^1.1.1",
