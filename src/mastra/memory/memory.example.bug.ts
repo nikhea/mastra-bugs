@@ -24,9 +24,7 @@ export async function memoryAgent(mastra: Mastra) {
   });
 
   // Expected API
-
   // const updateThread =  await memory.updateThread({
-
   //   id: thread?.id,
   //   title: "gold book conversations",
   //   metadata: {
