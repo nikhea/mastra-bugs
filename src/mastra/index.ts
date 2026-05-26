@@ -17,6 +17,7 @@ import {
   translationScorer,
 } from "./scorers/weather-scorer";
 import { MastraEditor } from "@mastra/editor";
+import { memoryAgent } from "./memory/memory.example.bug";
 
 const editor = new MastraEditor({});
 
@@ -59,37 +60,4 @@ export const mastra = new Mastra({
   }),
 });
 
-async function memoryAgent() {
-  const agent = mastra.getAgent("weatherAgent");
-
-  const memory = await agent.getMemory();
-
-  const threads = await memory?.listThreads({});
-
-  const thread = await memory?.getThreadById({
-    threadId: "cd768c51-e006-4e9c-9dfb-d23908b0da8e",
-  });
-
-  console.log({ threads });
-
-  const updateThread = await memory?.storage.stores?.memory?.updateThread({
-    id: "cd768c51-e006-4e9c-9dfb-d23908b0da8e",
-    title: "gold book conversations",
-    metadata: {
-      sit: "gold book pdf document understanding",
-    },
-  });
-
-  // const updateThread =  await memory.updateThread({
-
-  //   id: "cd768c51-e006-4e9c-9dfb-d23908b0da8e",
-  //   title: "gold book conversations",
-  //   metadata: {
-  //     sit: "gold book pdf document understanding",
-  //   },
-  // })
-
-  console.log({ updateThread });
-}
-
-await memoryAgent();
+await memoryAgent(mastra);
