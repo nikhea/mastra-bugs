@@ -17,9 +17,7 @@ import {
   translationScorer,
 } from "./scorers/weather-scorer";
 import { MastraEditor } from "@mastra/editor";
-import { memoryAgent } from "./memory/memory.example.bug";
-
-const editor = new MastraEditor({});
+import { renderPrompt } from "./prompt/prompt.example.bug";
 
 export const mastra = new Mastra({
   workflows: { weatherWorkflow },
@@ -29,7 +27,7 @@ export const mastra = new Mastra({
     completenessScorer,
     translationScorer,
   },
-  editor,
+  editor: new MastraEditor({}),
   storage: new MastraCompositeStore({
     id: "composite-storage",
     default: new LibSQLStore({
@@ -60,4 +58,4 @@ export const mastra = new Mastra({
   }),
 });
 
-await memoryAgent(mastra);
+await renderPrompt(mastra);
